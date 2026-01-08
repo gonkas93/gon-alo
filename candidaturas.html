@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Candidatura | Motorista de Pesados</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(120deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+}
+
+/* HEADER */
+header {
+    background: rgba(0,0,0,0.3);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 24px;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 520px;
+    background: white;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* TITULOS */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1e3c72;
+}
+
+/* FORM */
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2a5298;
+}
+
+button {
+    background: #2a5298;
+    color: white;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e3c72;
+}
+
+/* MENSAGEM */
+.sucesso {
+    background: #e6f7ec;
+    border-left: 5px solid #28a745;
+    padding: 10px;
+    margin-bottom: 15px;
+    color: #155724;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+    .container {
+        margin: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+Sistema de Candidaturas – Motoristas de Pesados
+</header>
+
+<div class="container">
+<h2>Formulário de Candidatura</h2>
+
+<div class="sucesso" id="msg" style="display:none;">
+A sua candidatura foi enviada com sucesso ✅
+</div>
+
+<form onsubmit="enviarFormulario(event)">
+    <label>Nome Completo</label>
+    <input type="text" required>
+
+    <label>Email</label>
+    <input type="email" required>
+
+    <label>Telefone</label>
+    <input type="text" required>
+
+    <label>Carta de Condução</label>
+    <input type="text" placeholder="Ex: C ou C+E">
+
+    <label>Anos de Experiência</label>
+    <input type="number" min="0">
+
+    <label>Enviar CV (PDF)</label>
+    <input type="file" accept=".pdf" required>
+
+    <button type="submit">Submeter Candidatura</button>
+</form>
+</div>
+
+<div class="footer">
+Projeto de Curso – Nível Profissional
+</div>
+
+<script>
+function enviarFormulario(event) {
+    event.preventDefault();
+    document.getElementById("msg").style.display = "block";
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
